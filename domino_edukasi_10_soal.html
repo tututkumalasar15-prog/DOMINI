@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Domino Edukasi Roblox - 10 Soal</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: url('https://tr.rbxcdn.com/4f7c6ad1b0d6b5294b8885cb657a8b1c/768/432/Image/Png') no-repeat center center fixed;
+    background-size: cover;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+  }
+
+  h1 {
+    color: white;
+    text-shadow: 2px 2px 5px black;
+  }
+
+  .board {
+    display: grid;
+    grid-template-columns: repeat(5, 120px);
+    gap: 10px;
+    margin: 20px;
+  }
+
+  .card {
+    width: 120px;
+    height: 160px;
+    background: white;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+    text-align: center;
+    padding: 5px;
+    transition: transform 0.3s;
+  }
+
+  .card:hover {
+    transform: scale(1.05);
+  }
+
+  .hidden {
+    background: #2e8b57;
+    color: transparent;
+  }
+
+  .matched {
+    background: gold;
+    color: black;
+    cursor: default;
+  }
+
+  button {
+    padding: 10px 15px;
+    margin: 10px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    background: #ff9800;
+    color: white;
+    box-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+  }
+
+  button:hover {
+    background: #e68900;
+  }
+</style>
+</head>
+<body>
+  <h1>🎲 Domino Edukasi IPA - 10 Soal</h1>
+  <button onclick="restartGame()">🔄 Acak Ulang</button>
+  <button onclick="printQuestions()">🖨️ Cetak Daftar Soal</button>
+  <div class="board" id="board"></div>
+
+<script>
+// Soal IPA (10 pasangan)
+const data = [
+  {q: "Bernapas", a: "Ciri makhluk hidup untuk bertahan hidup"},
+  {q: "Tumbuh dan berkembang", a: "Ciri makhluk hidup mengalami perubahan ukuran"},
+  {q: "Bereproduksi", a: "Ciri makhluk hidup menghasilkan keturunan"},
+  {q: "Peka terhadap rangsang", a: "Ciri makhluk hidup merespons lingkungan"},
+  {q: "Memerlukan makanan", a: "Ciri makhluk hidup memperoleh energi"},
+  {q: "Bumi", a: "Planet tempat manusia tinggal"},
+  {q: "Mars", a: "Dikenal sebagai planet merah"},
+  {q: "Jupiter", a: "Planet terbesar di tata surya"},
+  {q: "Saturnus", a: "Planet dengan cincin indah"},
+  {q: "Venus", a: "Planet terpanas dalam tata surya"}
+];
+
+let cards = [];
+let firstCard = null;
+let board = document.getElementById('board');
+
+function initGame(){
+  board.innerHTML = "";
+  cards = [];
+
+  // buat pasangan domino
+  data.forEach(item => {
+    cards.push({text: item.q, pair: item.a});
+    cards.push({text: item.a, pair: item.q});
+  });
+
+  // acak
+  cards = cards.sort(() => Math.random() - 0.5);
+
+  // tampilkan kartu
+  cards.forEach((c, i) => {
+    const div = document.createElement('div');
+    div.classList.add('card','hidden');
+    div.innerText = c.text;
+    div.dataset.pair = c.pair;
+    div.dataset.index = i;
+
+    div.addEventListener('click', () => handleClick(div));
+    board.appendChild(div);
+  });
+}
+
+function handleClick(div){
+  if(div.classList.contains('matched') || !div.classList.contains('hidden')) return;
+
+  div.classList.remove('hidden');
+
+  if(!firstCard){
+    firstCard = div;
+  } else {
+    if(firstCard.dataset.pair === div.innerText){
+      firstCard.classList.add('matched');
+      div.classList.add('matched');
+    } else if(div.dataset.pair === firstCard.innerText){
+      firstCard.classList.add('matched');
+      div.classList.add('matched');
+    } else {
+      setTimeout(()=>{
+        firstCard.classList.add('hidden');
+        div.classList.add('hidden');
+      }, 800);
+    }
+    firstCard = null;
+  }
+}
+
+function restartGame(){
+  initGame();
+}
+
+function printQuestions(){
+  let win = window.open("", "", "width=600,height=800");
+  win.document.write("<h2>Daftar Soal Domino IPA</h2>");
+  win.document.write("<ol>");
+  data.forEach(item => {
+    win.document.write(`<li><b>${item.q}</b> ↔ ${item.a}</li>`);
+  });
+  win.document.write("</ol>");
+  win.print();
+}
+
+// mulai game
+initGame();
+</script>
+</body>
+</html>
